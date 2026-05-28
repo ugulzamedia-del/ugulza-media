@@ -1,0 +1,314 @@
+:root {
+    /* Primary Colors */
+    --primary-color: #6366f1; /* Indigo 500 - Primary Accent */
+    --secondary-color: #34d399; /* Green 400 - Secondary Accent (Success) */
+
+    /* Text and Backgrounds */
+    --text-dark: #e5e7eb; /* Light Gray/White for main text */
+    --text-light: #9ca3af; /* Medium Gray for subtle text */
+    --background-light: #1f2937; /* Dark Slate/Navy - Main page background */
+    --card-bg: #111827; /* Even darker slate for cards, creating depth */
+    --border-color: #374151; /* Medium dark gray border */
+
+    /* Fallback variables (if needed) */
+    --primary-bg: var(--background-light); 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--background-light);
+}
+
+/* --- Upgrade background: dark premium + teal glow --- */
+body.main-page {
+    background:
+        radial-gradient(900px 600px at 15% 10%, rgba(24, 183, 177, 0.22), transparent 60%),
+        radial-gradient(700px 520px at 85% 20%, rgba(99, 102, 241, 0.18), transparent 58%),
+        radial-gradient(900px 650px at 55% 95%, rgba(52, 211, 153, 0.10), transparent 62%),
+        linear-gradient(180deg, #070a12 0%, #0b1220 100%);
+    background-attachment: fixed;
+}
+
+body.main-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+/* Utility Classes */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px; /* Added padding for better responsiveness */
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Header and Navigation */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Increased shadow for depth */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* Ensure logo never looks like a typical underlined link */
+.logo:visited,
+.logo:hover,
+.logo:active,
+.logo:focus,
+.logo:focus-visible {
+    text-decoration: none;
+    border-bottom: none;
+}
+
+nav a {
+    text-decoration: none;
+    margin-left: 1.5rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Buttons */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+/* Primary CTA Button (Indigo) */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white !important; /* Override link color */
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #4338ca; /* Darker indigo on hover */
+    transform: translateY(-1px);
+}
+
+/* Large CTA Button (Hero) */
+.btn-large {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    display: block; /* Make it full width or prominent */
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 100px 20px; /* Increased padding for impact */
+    background:
+        radial-gradient(900px 520px at 50% 10%, rgba(24, 183, 177, 0.18), transparent 62%),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.92), rgba(31, 41, 55, 0.70));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero h1 {
+    font-size: 3.5rem; /* Larger headline */
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+    line-height: 1.1;
+}
+
+.hero p {
+    font-size: 1.4rem; /* Larger subtitle */
+    color: var(--text-light);
+    max-width: 800px;
+    margin: 0 auto 2rem;
+}
+
+/* General Section Styling */
+section {
+    padding: 80px 0; /* Padding adjusted to use container max-width */
+    text-align: center;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--text-dark);
+    position: relative;
+    display: inline-block;
+}
+
+/* Services Grid */
+#services {
+    background-color: var(--card-bg);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.05); /* Deeper, more professional shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+    border: 1px solid var(--border-color); /* Added subtle border for definition */
+}
+
+/* Glassy feel on upgraded background */
+.card,
+.service-card,
+.case-item,
+.ad-card {
+    background: rgba(17, 24, 39, 0.72);
+    border-color: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: translateY(-10px); /* More pronounced hover effect */
+    box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15); /* Stronger lift and shadow on hover */
+}
+
+.service-title {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* Ads Section (Partners) */
+#partners {
+    background-color: #1f2937; /* Using background-light for consistency */
+}
+
+/* Cases Section */
+.case-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.case-item {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-left: 4px solid var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); /* Darker shadow */
+}
+
+.case-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    color: var(--text-dark);
+}
+
+/* Contact Form Section */
+#contact {
+    background-color: #1f2937; /* Using background-light for consistency */
+    padding: 80px 0;
+}
+
+#leadForm {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#leadForm input[type="text"],
+#leadForm input[type="tel"],
+#leadForm textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #1f2937; /* Darker input background */
+    color: var(--text-dark);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#leadForm input:focus,
+#leadForm textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25); /* Lighter primary shadow */
+}
+
+/* Footer */
+footer {
+    background-color: #0f172a; /* Even darker footer background */
+    color: var(--text-light);
+    padding: 40px 0;
+    text-align: center;
+    font-size: 1rem;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        padding: 1rem 2%;
+    }
+    nav {
+        margin-top: 10px;
+    }
+    nav a {
+        margin: 0 0.5rem;
+        font-size: 0.9rem;
+    }
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    .hero p {
+        font-size: 1.1rem;
+    }
+    section {
+        padding: 40px 2%;
+    }
+}

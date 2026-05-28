@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ugulza Media | Системный маркетинг и рост бизнеса</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="main-page">
+    <!-- Header -->
+    <header class="header">
+        <a href="#home" class="logo">УГУЛЗА МЕДИА</a>
+        <nav>
+            <a href="#services" class="nav-link">Услуги</a>
+            <a href="#cases" class="nav-link">Кейсы</a>
+            <a href="#partners" class="nav-link">Партнеры</a>
+            <a href="#contact" class="btn btn-primary">Получить консультацию</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero reveal" id="home">
+        <div class="hero-content container">
+            <h1>Системный маркетинг для устойчивого роста вашего бизнеса</h1>
+            <p class="subtitle">Мы создаем стабильный, измеримый поток клиентов 24/7. Ваш надежный партнер в digital-продвижении.</p>
+            <a href="#contact" class="btn btn-large primary-cta">Оставьте заявку — разберем ваш бизнес</a>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <main id="services" class="reveal services-section container">
+        <h2>Наши ключевые направления</h2>
+        <div class="service-card-container grid">
+            <article class="card service-card">
+                <h3 class="service-title">🔍 Стратегическая аналитика</h3>
+                <p>Проводим глубокий анализ рынка и целевой аудитории, обеспечивая принятие решений на основе данных. Мы находим ваши болевые точки и превращаем их в возможности.</p>
+            </article>
+            <article class="card service-card">
+                <h3 class="service-title">🎯 Таргетированная реклама</h3>
+                <p>Точное попадание в вашу ЦА. Запускаем узконаправленные кампании в соцсетях для малого и среднего бизнеса, гарантируя максимальный ROI.</p>
+            </article>
+            <article class="card service-card">
+                <h3 class="service-title">✍️ Контент и креатив</h3>
+                <p>Создаем уникальный, продающий контент (тексты, визуал), который формирует доверие клиентов и повышает конверсию на каждом этапе воронки.</p>
+            </article>
+            <article class="card service-card">
+                <h3 class="service-title">📈 Кейсовая оптимизация</h3>
+                <p>Увеличиваем заявки и трафик на основе постоянного A/B тестирования и глубокой оптимизации маркетинговых кампаний. Результаты, которые можно измерить.</p>
+            </article>
+            <article class="card service-card">
+                <h3 class="service-title">⚙️ Маркетинг-система</h3>
+                <p>Построение стабильного, автоматизированного потока клиентов через комплексный digital-подход и воронки продаж. От идеи до масштабирования.</p>
+            </article>
+        </div>
+    </main>
+
+    <!-- Ads Section (Partners) -->
+    <section class="ads reveal container" id="partners">
+        <h2>🔥 Наши партнеры и рекламные решения</h2>
+        <div id="adsContainer" class="grid partner-grid">
+            <!-- Ad cards will be injected here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Cases Section (Portfolio) -->
+    <section class="cases reveal portfolio-section container" id="cases">
+        <h2>Наши успешные кейсы</h2>
+        <div class="grid case-container">
+            <article class="card case-item">
+                <h3>+45% заявок за 2 месяца</h3>
+                <p>Для крупного интернет-магазина в сфере электроники. Фокус: SEO и контекстная реклама.</p>
+                <span class="case-tag">E-commerce</span>
+            </article>
+            <article class="card case-item">
+                <h3>Увеличение трафика на 80%</h3>
+                <p>По услугам B2B консалтинга и IT-решений. Фокус: Лидогенерация через LinkedIn.</p>
+                <span class="case-tag">B2B Consulting</span>
+            </article>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="form-section reveal container" id="contact">
+        <h2>Готовы к росту? Оставьте заявку — разберем ваш бизнес</h2>
+        <p style="margin-bottom: 30px; color: var(--text-light);">Наши эксперты свяжутся с вами в течение 15 минут и предложат пошаговый план действий.</p>
+        <form id="leadForm">
+            <div class="input-group">
+                <input type="text" id="name" placeholder="Ваше Имя" required aria-label="Имя">
+            </div>
+            <div class="input-group">
+                <input type="tel" id="phone" placeholder="Телефон (Пример: +7 999 123-45-67)" required aria-label="Телефон">
+            </div>
+            <textarea id="msg" placeholder="Опишите вашу задачу или проект. Чем подробнее, тем лучше." aria-label="Сообщение"></textarea>
+            <div id="formMessage" style="margin-top: 15px; text-align: center; min-height: 20px;"></div>
+            <button type="submit" class="btn btn-primary">Получить консультацию</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content container">
+            <p>&copy; 2026 Ugulza Media. Все права защищены.</p>
+            <div class="footer-links">
+                <a href="#services" style="margin-right: 15px;">Услуги</a>
+                <a href="#cases" style="margin-right: 15px;">Кейсы</a>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

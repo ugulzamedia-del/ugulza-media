@@ -1,0 +1,26 @@
+.DS_Store
+.vscode/
+.idea/
+
+# Node / dependencies
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env
+.env
+.env.*
+
+# Cursor / editor artifacts
+.cursor/
+
+# Keep backend out of Pages repo content (optional)
+backend/
+
+# Not used for static site
+package-lock.json
+package.json
+admin.js
